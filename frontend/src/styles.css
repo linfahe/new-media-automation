@@ -1,0 +1,39 @@
+:root {
+  color: #102a2a;
+  background: #f4f7f7;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; }
+.loading-page { min-height: 100vh; display: grid; place-items: center; color: #668080; }
+.login-page { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr) 440px; background: #f4f7f7; }
+.login-decoration { display: flex; flex-direction: column; justify-content: center; padding: 8vw; background: linear-gradient(135deg, #0f766e, #164e63); color: white; }
+.login-decoration .ant-typography { color: white; max-width: 540px; }
+.brand-mark { width: 56px; height: 56px; display: grid; place-items: center; border-radius: 16px; background: rgba(255,255,255,.2); font-size: 28px; font-weight: 700; margin-bottom: 24px; }
+.brand-mark.small { width: 34px; height: 34px; border-radius: 10px; font-size: 18px; margin: 0; flex: 0 0 auto; }
+.login-card { align-self: center; justify-self: center; width: min(380px, calc(100% - 48px)); box-shadow: 0 18px 60px rgba(15, 118, 110, .12); }
+.login-hint { margin-top: 20px; margin-bottom: 0; font-size: 12px; }
+.app-layout { min-height: 100vh; }
+.app-sider { box-shadow: 2px 0 14px rgba(0,0,0,.06); z-index: 2; }
+.sider-brand { display: flex; align-items: center; gap: 10px; height: 64px; padding: 0 20px; color: white; font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; }
+.app-header { display: flex; align-items: center; justify-content: space-between; padding: 0 24px; background: white; box-shadow: 0 1px 8px rgba(0,0,0,.05); }
+.user-name { color: #385454; }
+.app-content { padding: 32px; max-width: 1400px; width: 100%; margin: 0 auto; }
+.page-heading { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 24px; }
+.page-heading .ant-typography { margin-top: 0; }
+.stats-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 24px; }
+.workspace-card { min-height: 360px; }
+.workspace-card > .ant-card-body { padding: 28px; }
+.content-list, .module-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
+.content-list { margin-bottom: 20px; }
+.module-card { width: auto; padding: 20px; border: 1px solid #e7eeee; border-radius: 10px; }
+.module-card .ant-typography { margin-bottom: 6px; }
+@media (max-width: 800px) {
+  .login-page { grid-template-columns: 1fr; }
+  .login-decoration { min-height: 260px; padding: 40px 24px; }
+  .login-decoration h1 { font-size: 30px; }
+  .stats-grid, .content-list, .module-list { grid-template-columns: 1fr; }
+  .app-content { padding: 20px 16px; }
+}
