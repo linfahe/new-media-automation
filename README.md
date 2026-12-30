@@ -12,24 +12,34 @@
 
 ## 快速开始
 
-在项目根目录执行以下命令：
+首次准备依赖（如已安装可跳过）：
 
 ```bash
-cp .env.example .env
 python3 -m venv .venv
-source .venv/bin/activate
-python3 -m pip install -r requirements.txt
+.venv/bin/python -m pip install -r requirements.txt
 npm install --prefix frontend
-python3 scripts/start.py
 ```
 
-打开 <http://localhost:5173>。`scripts/start.py` 会同时启动 Vite 前端和 FastAPI 后端，前端开发服务器会将 `/api` 请求代理到 `http://127.0.0.1:8000`。
-
-也可以直接执行：
+随后在项目根目录直接一键启动：
 
 ```bash
 ./start.sh
 ```
+
+或执行：
+
+```bash
+python3 scripts/start.py
+```
+
+启动脚本会自动完成以下本地初始化工作：
+
+- 自动优先使用项目根目录的 `.venv` Python 环境，无需手动 `source .venv/bin/activate`。
+- 默认加载根目录 `.env`；如果 `.env` 不存在，会自动从 `.env.example` 生成默认 `.env` 后直接启动。
+- 自动按环境文件中的 `APP_HOST`、`APP_PORT` 和 `FRONTEND_ORIGIN` 启动前后端并配置 `/api` 代理。
+- 如需指定其他环境文件，可执行 `./start.sh --env-file .env.local` 或 `ENV_FILE=.env.local ./start.sh`。
+
+启动后打开 <http://localhost:5173> 即可访问。
 
 ## 默认账号和初始化
 

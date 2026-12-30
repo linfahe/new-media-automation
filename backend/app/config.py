@@ -10,12 +10,23 @@ from dotenv import load_dotenv
 
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
-load_dotenv(REPOSITORY_ROOT / ".env")
 
 
 def _path_from_env(value: str) -> Path:
     path = Path(value).expanduser()
     return path if path.is_absolute() else REPOSITORY_ROOT / path
+
+
+def _load_env_files() -> None:
+    env_file = os.getenv("ENV_FILE")
+    if env_file:
+        load_dotenv(_path_from_env(env_file), override=False)
+    else:
+        load_dotenv(REPOSITORY_ROOT / ".env", override=False)
+    load_dotenv(REPOSITORY_ROOT / ".env.example", override=False)
+
+
+_load_env_files()
 
 
 @dataclass(frozen=True)

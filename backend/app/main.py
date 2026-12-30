@@ -1,6 +1,7 @@
 """FastAPI application entry point."""
 
 from contextlib import asynccontextmanager
+from urllib.parse import urlparse
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -8,6 +9,18 @@ from fastapi.middleware.cors import CORSMiddleware
 from . import db
 from .config import settings
 from .routers import auth, content, health
+
+
+def _cors_origins() -> list[str]:
+    origins = [settings.frontend_origin]
+    parsed = urlparse(settings.frontend_origin)
+    if parsed.scheme and parsed.hostname:
+        port_part = f":{parsed.port}" if parsed.port else ""
+        if parsed.hostname == "localhost":
+            origins.append(f"{parsed.scheme}://127.0.0.1{port_part}")
+        elif parsed.hostname == "127.0.0.1":
+            origins.append(f"{parsed.scheme}://localhost{port_part}")
+    return list(dict.fromkeys(origins))
 
 
 @asynccontextmanager
@@ -23,7 +36,7 @@ app = FastAPI(
 )
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[settings.frontend_origin, "http://127.0.0.1:5173"],
+    allow_origins=_cors_origins(),
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
