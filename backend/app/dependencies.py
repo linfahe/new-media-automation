@@ -3,12 +3,12 @@
 from __future__ import annotations
 
 import hashlib
-from datetime import datetime, timezone
 
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
 from . import db
+from .security import is_expired
 
 
 bearer = HTTPBearer(auto_error=False)
@@ -23,11 +23,7 @@ def current_user(
     user = db.get_user_by_token_hash(token_hash)
     if user is None:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="登录已失效")
-    try:
-        expired = datetime.fromisoformat(user["expires_at"]) <= datetime.now(timezone.utc)
-    except ValueError:
-        expired = True
-    if expired:
+    if is_expired(user["expires_at"]):
         db.delete_session(token_hash)
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="登录已失效")
     return user
